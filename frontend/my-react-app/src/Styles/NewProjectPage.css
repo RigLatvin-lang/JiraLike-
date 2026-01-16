@@ -1,0 +1,105 @@
+.new-project-wrapper {
+    min-height: calc(100vh - 64px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: #f9fafb;
+  }
+  
+  .new-project-card {
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: clamp(20px, 5vw, 36px);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+  }
+  
+  .new-project-card h1 {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  
+  .subtitle {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 20px;
+  }
+  
+  .error {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+  
+  .field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+  }
+  
+  .field label {
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #334155;
+  }
+  
+  .field input,
+  .field textarea,
+  .field select {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5f5;
+    font-size: 14px;
+    resize: none;
+  }
+  
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  }
+  
+  .create-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.2s;
+  }
+  
+  .create-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  }
+  
+  /* Mobile */
+  @media (max-width: 480px) {
+    .new-project-card {
+      padding: 16px;
+    }
+  
+    .new-project-card h1 {
+      font-size: 20px;
+    }
+  
+    .field input,
+    .field textarea,
+    .field select {
+      font-size: 15px;
+    }
+  }
+  
