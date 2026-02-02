@@ -1,12 +1,17 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from './contexts/AuthContext';
 import './Styles/LoginPage.css';
 
 function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!email || !password) {
@@ -15,9 +20,20 @@ function LoginPage() {
     }
 
     setError('');
-    console.log('Login data:', { email, password });
+    setLoading(true);
 
-    // TODO: request to backend
+    try {
+      const result = await login(email, password);
+      if (result.success) {
+        navigate('/');
+      } else {
+        setError(result.error || 'Login failed');
+      }
+    } catch (err) {
+      setError('An error occurred. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -50,8 +66,8 @@ function LoginPage() {
           />
         </div>
 
-        <button className="login-button" type="submit">
-          Sign in
+        <button className="login-button" type="submit" disabled={loading}>
+          {loading ? 'Signing in...' : 'Sign in'}
         </button>
 
         <div className="login-footer">

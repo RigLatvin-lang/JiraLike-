@@ -6,6 +6,7 @@ function Header({
   userName = "User",
   onLogin,
   onRegister,
+  onLogout,
 }) {
   return (
     <header className="header">
@@ -36,6 +37,11 @@ function Header({
               {userName.charAt(0).toUpperCase()}
             </div>
             <span className="username">{userName}</span>
+            {onLogout && (
+              <button className="logout-btn" onClick={onLogout} style={{ marginLeft: '10px', padding: '5px 10px' }}>
+                Logout
+              </button>
+            )}
           </div>
         )}
       </div>

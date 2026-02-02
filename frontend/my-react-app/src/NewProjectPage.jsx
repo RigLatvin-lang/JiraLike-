@@ -2,6 +2,8 @@ import { useState } from "react";
 import Header from "./components/Header";
 import "./Styles/NewProjectPage.css";
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from './contexts/AuthContext';
+import { projectsAPI } from './services/api';
 
 function NewProjectPage() {
   const [form, setForm] = useState({
@@ -12,12 +14,15 @@ function NewProjectPage() {
   });
 
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+  const { isAuthenticated, logout } = useAuth();
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!form.name || !form.key) {
@@ -26,10 +31,27 @@ function NewProjectPage() {
     }
 
     setError("");
-    console.log("Create project:", form);
-    // TODO: send request to backend
+    setLoading(true);
+
+    try {
+      // Отправляем только нужные поля (visibility не используется в модели)
+      await projectsAPI.create({
+        name: form.name,
+        key: form.key.toUpperCase(), // Приводим к верхнему регистру
+        description: form.description,
+      });
+      navigate('/');
+    } catch (err) {
+      if (err.response?.status === 401) {
+        logout();
+        navigate('/login');
+      } else {
+        setError(err.response?.data?.detail || err.response?.data?.key?.[0] || 'Failed to create project');
+      }
+    } finally {
+      setLoading(false);
+    }
   };
-  const navigate = useNavigate();
 
   const handleLogin = () => {
     navigate('/login');
@@ -42,9 +64,10 @@ function NewProjectPage() {
     <div>
         <Header
       title="New Project"
-      isAuth={false}
+      isAuth={isAuthenticated}
       onLogin={handleLogin}
       onRegister={handleRegister}
+      onLogout={logout}
       />
 
       <main className="new-project-wrapper">
@@ -100,8 +123,8 @@ function NewProjectPage() {
             </select>
           </div>
 
-          <button type="submit" className="create-btn">
-            Create Project
+          <button type="submit" className="create-btn" disabled={loading}>
+            {loading ? 'Creating...' : 'Create Project'}
           </button>
         </form>
       </main>

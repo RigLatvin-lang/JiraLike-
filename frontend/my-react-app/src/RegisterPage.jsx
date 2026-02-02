@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from './contexts/AuthContext';
 import './Styles/RegisterPage.css';
 
 function RegisterPage() {
@@ -10,6 +12,9 @@ function RegisterPage() {
   });
 
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const { register } = useAuth();
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     setForm({
@@ -18,7 +23,7 @@ function RegisterPage() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!form.name || !form.email || !form.password) {
@@ -32,9 +37,26 @@ function RegisterPage() {
     }
 
     setError('');
-    console.log('Register data:', form);
+    setLoading(true);
 
-    // TODO: request to backend
+    try {
+      // Преобразуем name в username для API
+      const result = await register({
+        username: form.name,
+        email: form.email,
+        password: form.password,
+      });
+
+      if (result.success) {
+        navigate('/');
+      } else {
+        setError(result.error || 'Registration failed');
+      }
+    } catch (err) {
+      setError('An error occurred. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -91,8 +113,8 @@ function RegisterPage() {
           />
         </div>
 
-        <button className="register-button" type="submit">
-          Create account
+        <button className="register-button" type="submit" disabled={loading}>
+          {loading ? 'Creating account...' : 'Create account'}
         </button>
 
         <div className="register-footer">
